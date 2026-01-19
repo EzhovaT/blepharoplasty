@@ -161,40 +161,43 @@ function closeMenu (e) {
 openMenuBtn.addEventListener("click", openMenu);
 closeMenuBtn.addEventListener("click", closeMenu);
 
+
 //Popup
 const popupCallLinks = document.querySelectorAll('.popup-call'),
- popupConsultationLinks = document.querySelectorAll('.popup-consultation'),
- forms = document.querySelectorAll('.popup__form');
-
+ formErrors = document.getElementById("formErrors"),
+ form = document.getElementById('popup__form'),
+ phoneInput = form.userPhone,
+ nameInput = form.userName,
+ submitBtn = form.submit;
 let unlock = true;
 
 const timeout = 800;
 
-for (let i = 0; i < forms.length; i++) {
-  const form = forms[i];
-  form.addEventListener('submit', (e) => {
-    e.preventDefault()
+function validateForm() {
+  const isValidName = /^[А-Я][а-яё]*$/.test(nameInput.value);
+  const isValidPhone = /(\+7|8)[- _]*\(?[- _]*(\d{3}[- _]*\)?([- _]*\d){7}|\d\d[- _]*\d\d[- _]*\)?([- _]*\d){6})/g.test(phoneInput.value);
+
+  if (!isValidName || !isValidPhone) {
+    const textEror = !isValidName ? 'Недопустимое имя пользователя.' : 'Неправильный номер телефона';
+    formErrors.textContent = textEror;
+    formErrors.style.display = "block";
+  } else {
+    formErrors.textContent = ''
+    formErrors.style.display = "none";
     const successPopup = document.getElementById('popup-success');
     popupOpen(successPopup);
-  })
+  }
 }
+
+submitBtn.addEventListener('click', validateForm)
+form.addEventListener('submit', (e) => { e.preventDefault()})
 
 if (popupCallLinks.length > 0) {
   for (let i = 0; i < popupCallLinks.length; i++) {
     const popupLink = popupCallLinks[i];
     popupLink.addEventListener('click', (e) => {
       const currentPopup = document.getElementById('popup-call');
-      popupOpen(currentPopup);
-    })
-  }
-}
-
-if (popupConsultationLinks.length > 0) {
-  for (let i = 0; i < popupConsultationLinks.length; i++) {
-    const popupLink = popupConsultationLinks[i];
-    popupLink.addEventListener('click', (e) => {
-      const currentPopup = document.getElementById('popup-consultation');
-      popupOpen(currentPopup);
+      popupOpen(currentPopup, popupCallLinks[i].getHTML());
     })
   }
 }
@@ -210,7 +213,9 @@ if( popupCloseBtn.length > 0 ) {
   }
 }
 
-function popupOpen(currentPopup) {
+function popupOpen(currentPopup, btnTitle) {
+  document.getElementById('popup-title').innerHTML = btnTitle;
+
   if(currentPopup && unlock) {
     const popupActive = document.querySelector('.popup.open');
     if (popupActive) {
@@ -265,6 +270,61 @@ document.addEventListener('keydown', (e) => {
     popupClose(popupActive);
   }
 })
+
+
+// Маска для ввода номера телефона
+
+function getInputNumbersValue (input)  {
+  return input.value.replace(/\D/g, '');
+}
+
+var removeLastNumbersValue = function (e) {
+  var inputValue = getInputNumbersValue(e.target);
+  if (e.keyCode == 8 && inputValue.length == 1) {
+      e.target.value = "";
+  }
+}
+
+function maskPhone (e) {
+  var input = e.target,
+    inputValue = getInputNumbersValue(input),
+    selectionStart = input.selectionStart,
+    formattedInputValue = "";
+
+  if (input.value.length != selectionStart) {
+    if (e.data && /\D/g.test(e.data)) {
+      input.value = inputValue;
+    }
+    return;
+  }
+
+  if (["7", "8", "9"].indexOf(inputValue[0]) > -1) {
+    if (inputValue[0] == "9") {
+      inputValue = "7" + inputValue;
+    }
+      var firstSymbols = (inputValue[0] == "8") ? "8" : "+7";
+      formattedInputValue = input.value = firstSymbols;
+
+    if (inputValue.length > 1) {
+      formattedInputValue += '(' + inputValue.substring(1, 4);
+    }
+    if (inputValue.length >= 5) {
+      formattedInputValue += ')' + inputValue.substring(4, 7);
+    }
+    if (inputValue.length >= 8) {
+      formattedInputValue += '-' + inputValue.substring(7, 9);
+    }
+    if (inputValue.length >= 10) {
+      formattedInputValue += '-' + inputValue.substring(9, 11);
+    }
+  } else {
+    formattedInputValue = '+' + inputValue.substring(0, 16);
+  }
+  input.value = formattedInputValue;
+}
+
+phoneInput.addEventListener('input', maskPhone, false);
+phoneInput.addEventListener('keydown', removeLastNumbersValue);
 
 //animation - element show
 
