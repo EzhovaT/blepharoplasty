@@ -87,7 +87,7 @@
           <img class="header-logo__img element-animation" src="img/logo.svg" width="42" height="42" alt="Логотип клиники Dr.Koblandin">
         </div>
 
-        <button class="call-btn popup-call" type="button">Заказать звонок</button>
+        <button class="call-btn popup-call" type="button" id="111">Заказать звонок</button>
       </div>
     </header>
 
@@ -98,7 +98,7 @@
         <p class="banner__subtitle">Выгодные условия блефаропластики</p>
         <p class="banner__descr">Экономия до 200 000 тенге</p>
         <p class="banner__descr">Рассрочка до 6 месяцев без переплаты</p>
-        <button class="button banner__btn popup-consultation" type="button">Бесплатная консультация</button>
+        <button class="button banner__btn popup-call" type="button">Бесплатная консультация</button>
       </div>
       <div class="banner__img-box">
         <img class="banner__img" src="img/bg100.jpg" width="320" height="483" alt="">
@@ -378,10 +378,10 @@
         </div>
 
         <div class="problems__btn-box problems__btn-box_consultation">
-          <button class="problems__btn popup-consultation" type="button">Получить консультацию</button>
+          <button class="problems__btn popup-call" type="button">Получить консультацию</button>
         </div>
         <div class="problems__btn-box problems__btn-box_reception">
-          <button class="problems__btn popup-call" type="button">Записаться на приём</button>
+          <button class="problems__btn popup-call" type="button">Записаться на приём</button>
         </div>
       </div>
     </section>
@@ -513,11 +513,11 @@
       </div>
 
       <div class="doctors__buttons">
-        <button class="doctors__button button popup-consultation" type="button">
+        <button class="doctors__button button popup-call" type="button">
           Получить консультацию
         </button>
         <button class="doctors__button button button_light popup-call" type="button">
-          Записаться на приём
+          Записаться на приём
         </button>
       </div>
     </section>
@@ -589,36 +589,19 @@
               <use href="img/sprite.svg#cross"></use>
             </svg>
           </button>
-          <form class="popup__form popup__content-wrapper" method="POST" enctype="text/plain">
+          <form class="popup__form popup__content-wrapper" id="popup__form" method="POST" enctype="text/plain">
             <fieldset class="popup__content">
-              <p class="popup__title">Заказать звонок</p>
-              <input class="popup__input" type="text" name="userName" placeholder="Имя*" maxlength="10" minlength="2" required>
-              <input class="popup__input" type="tel" name="userPhone" placeholder="Телефон*" maxlength="15" minlength="5" required>
-              <button class="popup__submit-btn button" type="submit" aria-label="Отправить заявку.">Отправить</button>
+              <p id="popup-title"></p>
+              <input class="popup__input" type="text" name="userName" placeholder="Имя*" maxlength="20" minlength="2" required>
+              <input class="popup__input"  type="tel" name="userPhone" placeholder="Телефон*" max="17" min="5" required>
+              <div id="formErrors" style="padding:5px;margin: 15px;background-color: #ffcccc; color:#b33939; display:none;"></div>
+              <button class="popup__submit-btn button" type="submit" name="submit" aria-label="Отправить заявку.">Отправить</button>
             </fieldset>
           </form>
         </div>
       </div>
     </div>
-    <div class="popup" id="popup-consultation">
-      <div class="popup__window">
-        <div class="popup__inner">
-          <button class="popup__close-btn close-popup" type="button" aria-label="Закрыть окно.">
-            <svg class="popup__icon-cros" width="15" height="14">
-              <use href="img/sprite.svg#cross"></use>
-            </svg>
-          </button>
-          <form class="popup__form popup__content-wrapper" method="POST" enctype="text/plain">
-            <fieldset class="popup__content">
-              <p class="popup__title">Получить консультацию</p>
-              <input class="popup__input" type="text" name="userName" placeholder="Имя*" maxlength="10" minlength="2" required>
-              <input class="popup__input" type="tel" name="userPhone" placeholder="Телефон*" maxlength="15" minlength="5" required>
-              <button class="popup__submit-btn button" type="submit" aria-label="Отправить заявку.">Отправить</button>
-            </fieldset>
-          </form>
-        </div>
-      </div>
-    </div>
+
     <div class="popup" id="popup-success">
       <div class="popup__window">
         <div class="popup__inner">

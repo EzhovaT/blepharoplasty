@@ -4,21 +4,22 @@
   "description": "",
   "devDependencies": {
     "autoprefixer": "10.2.5",
-    "browser-sync": "2.26.14",
+    "browser-sync": "3.0.4",
     "del": "6.0.0",
-    "gulp": "4.0.2",
+    "gulp": "^5.0.1",
     "gulp-htmlmin": "5.0.1",
-    "gulp-imagemin": "7.1.0",
-    "gulp-rename": "2.0.0",
-    "gulp-terser": "2.0.1",
+    "gulp-imagemin": "^9.1.0",
     "gulp-plumber": "1.2.1",
-    "gulp-postcss": "9.0.0",
-    "gulp-sass": "4.1.0",
+    "gulp-postcss": "10.0.0",
+    "gulp-rename": "2.1.0",
+    "gulp-sass": "^6.0.1",
     "gulp-sourcemaps": "3.0.0",
-    "gulp-svgstore": "7.0.1",
-    "postcss": "8.2.8",
-    "postcss-csso": "5.0.1",
-    "stylelint": "13.12.0"
+    "gulp-svgstore": "9.0.0",
+    "gulp-terser": "2.1.0",
+    "postcss": "8.5.6",
+    "postcss-csso": "6.0.1",
+    "sass": "^1.93.2",
+    "stylelint": "16.24.0"
   },
   "scripts": {
     "stylelint": "stylelint \"source/sass/**/*.scss\" --syntax scss",
@@ -39,6 +40,11 @@
     "source/sass/**/*.scss"
   ],
   "engines": {
-    "node": "14.15.0"
+    "node": "22.14.0"
+  },
+  "dependencies": {
+    "imagemin-mozjpeg": "^10.0.0",
+    "imagemin-optipng": "^8.0.0",
+    "imagemin-svgo": "^11.0.1"
   }
 }
